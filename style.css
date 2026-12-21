@@ -158,6 +158,9 @@ a:hover { color: var(--paper); }
 .anchor .media { margin-top: 0.9rem; padding-top: 0.7rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--paper-sub); }
 .anchor .media b { color: var(--text); margin-right: 0.4em; }
 .anchor p.anchor-link { margin: 0.9rem 0 0; }
+.versions { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.versions h3 { font-family: var(--f-head); font-size: 1.05rem; margin: 0; }
+.versions h4 { font-size: 0.95rem; color: var(--paper); margin: 1.2rem 0 0; }
 
 .pick { display: grid; grid-template-columns: 1fr; gap: 0.9rem; padding: 2.25rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
 .pick-spine {
