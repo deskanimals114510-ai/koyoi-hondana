@@ -151,6 +151,9 @@ a:hover { color: var(--paper); }
 .toc a:hover { color: var(--paper); }
 .toc-title { display: block; font-family: var(--f-head); font-weight: 700; color: var(--paper); }
 .toc-night { display: block; font-size: 0.875rem; color: var(--paper-sub); }
+.toc-likes { display: block; font-size: 0.9rem; color: var(--text); word-break: auto-phrase; }
+.toc-likes + .toc-title { display: inline-block; margin-right: 0.6em; }
+.toc-status { font-size: 0.8rem; color: var(--paper-sub); white-space: nowrap; }
 
 .anchor { margin: 1.5rem 0 1rem; padding: 1.25rem; background: var(--card); border-radius: 6px; border: 1px solid var(--line); }
 .anchor h2 { font-family: var(--f-head); font-size: 1.2rem; margin: 0 0 0.5rem; }
