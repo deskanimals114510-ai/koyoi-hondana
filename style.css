@@ -69,6 +69,13 @@ a:hover { color: var(--paper); }
 .site-header nav a { font-size: 0.9rem; color: var(--paper-sub); display: inline-block; padding: 0.6rem 0; }
 .site-header nav { white-space: nowrap; }
 .site-header nav a + a { margin-left: 0.9rem; }
+/* 幅320pxで横にはみ出し、360pxでも右の余白に食い込んでいたので、文字と間隔を詰める(12/29) */
+@media (max-width: 23.4rem) {
+  .site-header .wrap { gap: 0.6rem; }
+  .site-name { font-size: 1rem; letter-spacing: 0.06em; }
+  .site-header nav a { font-size: 0.8rem; letter-spacing: 0; }
+  .site-header nav a + a { margin-left: 0.4rem; }
+}
 
 /* PR表記 */
 .pr-note { font-size: 0.875rem; color: var(--paper-sub); line-height: 1.7; margin: 1rem 0 0; }
