@@ -1,0 +1,336 @@
+/* こよいの本棚 — 枕元の読書灯の下で、背表紙から1冊えらぶ */
+:root {
+  --night: #1b2036;
+  --night-2: #232946;
+  --night-3: #2c3354;
+  --paper: #f1e9d8;      /* 見出し */
+  --text: #e2dacb;       /* 本文 */
+  --paper-sub: #c4b9a8;  /* 著者名・日付・PR表記などの補助 */
+  --card: #262d4d;
+  --lamp: #e8b96a;
+  --lamp-deep: #c9953f;
+  --line: rgba(241, 233, 216, 0.22);
+  --board: #5a4632;
+
+  /* 棚ごとの背表紙の色 */
+  --sp-tsukare: #8f82b5;   /* 藤 */
+  --sp-sabishii: #c98d9c;  /* 薄紅 */
+  --sp-ochikomi: #6c9fa6;  /* 浅葱 */
+  --sp-kangae: #94a878;    /* 若草 */
+  --sp-naki: #cfa9a0;      /* 灰桜 */
+  --sp-ganbari: #c39b5c;   /* 金茶 */
+  --sp-nemure: #7f8aa8;    /* 鈍色 */
+
+  --f-head: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;  /* 10/22 Zen Kaku Gothic Newは仮名の字間が広く読みにくかったので変更 */
+  --measure: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+}
+
+/* 読書灯の光。background-attachment: fixed はiOSで効かずAndroidで重いので固定レイヤーで置く */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(60rem 40rem at 12% -10%, rgba(232, 185, 106, 0.08), transparent 60%);
+}
+
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+h1, h2, h3 { color: var(--paper); word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: balance; }
+
+a { color: var(--lamp); text-underline-offset: 0.2em; }
+a:hover { color: var(--paper); }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; border-radius: 2px; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--lamp); color: var(--night); padding: 0.5rem 1rem; z-index: 10; }
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+.wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+.wrap-text { width: min(100% - 2rem, var(--measure)); margin-inline: auto; }
+
+/* ヘッダー */
+.site-header { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.site-name { font-family: var(--f-head); font-size: 1.15rem; font-weight: 700; color: var(--paper); text-decoration: none; letter-spacing: 0.12em; white-space: nowrap; }
+.site-name:hover { color: var(--lamp); }
+.site-header nav a { font-size: 0.9rem; color: var(--paper-sub); display: inline-block; padding: 0.6rem 0; }
+.site-header nav { white-space: nowrap; }
+.site-header nav a + a { margin-left: 0.9rem; }
+/* 幅320pxで横にはみ出し、360pxでも右の余白に食い込んでいたので、文字と間隔を詰める(12/29) */
+@media (max-width: 23.4rem) {
+  .site-header .wrap { gap: 0.6rem; }
+  .site-name { font-size: 1rem; letter-spacing: 0.06em; }
+  .site-header nav a { font-size: 0.8rem; letter-spacing: 0; }
+  .site-header nav a + a { margin-left: 0.4rem; }
+}
+
+/* PR表記 */
+.pr-note { font-size: 0.875rem; color: var(--paper-sub); line-height: 1.7; margin: 1rem 0 0; }
+.pr-note b { display: inline-block; border: 1px solid var(--paper-sub); border-radius: 3px; padding: 0 0.35em; margin-right: 0.5em; font-weight: 400; line-height: 1.5; }
+
+/* トップ:見出しと本棚 */
+.hero { padding: 2rem 0 0; display: grid; gap: 2.5rem; align-items: end; }
+.hero h1 { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.9rem, 5.5vw, 2.9rem); line-height: 1.45; letter-spacing: 0.08em; margin: 0 0 1rem; white-space: pre-line; }
+.hero-lead { margin: 0; max-width: 26rem; }
+
+.shelf { position: relative; padding: 0 0.5rem; display: flex; flex-direction: column; }
+.shelf-row { min-width: 0; display: flex; align-items: flex-end; justify-content: center; gap: clamp(0.2rem, 1vw, 0.35rem); list-style: none; margin: 0; padding: 0; }
+.shelf-hint { order: 3; margin: 0.9rem 0 0; text-align: center; font-size: 0.875rem; color: var(--paper-sub); }
+.shelf::after { order: 2; content: ""; display: block; height: 0.8rem; margin: 0 -0.5rem; background: linear-gradient(var(--board), #3e3024); border-radius: 2px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+
+.spine {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  width: clamp(2.2rem, 11vw, 3.6rem);
+  padding: 0.9rem 0 0.8rem;
+  border-radius: 3px 3px 0 0;
+  background: var(--c);
+  color: var(--night);
+  text-decoration: none;
+  box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.12), inset 2px 0 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.2s ease;
+}
+.spine:hover, .spine:focus-visible { transform: translateY(-0.6rem); color: var(--night); }
+.spine:focus-visible { outline-color: var(--paper); outline-offset: 4px; }
+.spine-title { writing-mode: vertical-rl; font-family: var(--f-head); font-weight: 700; font-size: clamp(0.92rem, 3.6vw, 1.1rem); letter-spacing: 0.14em; line-height: 1; }
+.spine-band { width: 60%; height: 3px; background: rgba(27, 32, 54, 0.55); border-radius: 2px; }
+.shelf-row li:nth-child(odd) .spine-band { width: 40%; }
+
+/* 棚(気分ごとのセクション) */
+.shelves { padding: 3rem 0 2rem; }
+.mood { padding: 3rem 0 0.5rem; scroll-margin-top: 1rem; }
+.mood-head { display: flex; gap: 1rem; align-items: stretch; margin-bottom: 1rem; padding: 1rem 1rem 1rem 0; border-radius: 4px; background: var(--card); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.mood-head::before { content: ""; flex: none; width: 0.55rem; border-radius: 2px; background: var(--c); }
+.mood h2 { font-family: var(--f-head); font-size: clamp(1.35rem, 3.6vw, 1.7rem); line-height: 1.5; margin: 0; letter-spacing: 0.06em; }
+.mood-intro { margin: 0.25rem 0 0; }
+
+.book-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 2.5rem; }
+.book-row { padding: 1rem 0 1rem 0.9rem; border-bottom: 1px solid var(--line); border-left: 3px solid var(--c); margin-top: 0.4rem; }
+.book-row h3 { font-family: var(--f-head); font-size: 1.3rem; margin: 0; line-height: 1.5; }
+.book-row p { margin: 0.2rem 0; }
+.row-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+.book-row .by { font-size: 0.875rem; color: var(--paper-sub); margin: 0; }
+.book-row .tagline { font-size: 1rem; }
+.row-note { font-size: 0.875rem; color: var(--paper-sub); }
+.book-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin-top: 0.4rem; font-size: 0.92rem; }
+
+/* 棚の残りの本(折りたたみ) */
+.more-books { margin-top: 0.75rem; }
+.more-books summary {
+  display: inline-block; cursor: pointer; padding: 0.6rem 1rem; min-height: 44px;
+  border: 1px solid var(--paper-sub); border-radius: 999px; color: var(--text); font-size: 0.92rem;
+}
+.more-books summary::-webkit-details-marker { display: none; }
+.more-books summary::before { content: "＋ " / ""; color: var(--c); font-weight: 700; }
+.more-books[open] summary::before { content: "− " / ""; }
+.more-books summary:hover { border-color: var(--paper-sub); }
+
+/* サイト内のページへのリンクと、Amazonへのリンクを見た目で分ける */
+.link-page { display: inline-block; padding: 0.6rem 0; color: #e6d3ad; text-decoration: underline; text-underline-offset: 0.25em; }
+.link-page:hover { color: var(--paper); }
+
+/* 本のページ */
+.crumbs { font-size: 0.875rem; color: var(--paper-sub); margin: 1.5rem 0 0; }
+.crumbs a { color: var(--paper-sub); }
+.page-head { padding: 2rem 0 1rem; }
+.page-head h1 { font-family: var(--f-head); font-size: clamp(1.6rem, 4.8vw, 2.3rem); line-height: 1.5; letter-spacing: 0.05em; margin: 0 0 1rem; }
+.updated { font-size: 0.875rem; color: var(--paper-sub); margin: 0; }
+
+.toc { margin: 1.25rem 0 1.5rem; }
+.toc h2 { font-family: var(--f-head); font-size: 1.05rem; margin: 0 0 0.5rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.toc a {
+  display: block; padding: 0.55rem 0.8rem; border-left: 4px solid var(--c); border-radius: 0 4px 4px 0;
+  background: var(--card); color: var(--text); text-decoration: none;
+}
+.toc a:hover { color: var(--paper); }
+.toc-title { display: block; font-family: var(--f-head); font-weight: 700; color: var(--paper); }
+.toc-night { display: block; font-size: 0.875rem; color: var(--paper-sub); }
+.toc-likes { display: block; font-size: 0.9rem; color: var(--text); word-break: auto-phrase; }
+.toc-likes + .toc-title { display: inline-block; margin-right: 0.6em; }
+.toc-status { display: inline-block; font-size: 0.875rem; color: var(--paper-sub); }
+
+.anchor { margin: 1.5rem 0 1rem; padding: 1.25rem; background: var(--card); border-radius: 6px; border: 1px solid var(--line); }
+.anchor h2 { font-family: var(--f-head); font-size: 1.2rem; margin: 0 0 0.5rem; }
+.anchor p { margin: 0.5rem 0; }
+.anchor .media { margin-top: 0.9rem; padding-top: 0.7rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--paper-sub); }
+.anchor .media b { color: var(--text); margin-right: 0.4em; }
+.anchor p.anchor-link { margin: 0.9rem 0 0; }
+.versions { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.versions h3 { font-family: var(--f-head); font-size: 1.05rem; margin: 0; }
+.versions h4 { font-size: 0.95rem; color: var(--paper); margin: 1.2rem 0 0; }
+
+.pick { display: grid; grid-template-columns: 1fr; gap: 0.9rem; padding: 2.25rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.pick-spine {
+  width: 100%; height: 0.4rem; border-radius: 2px;
+  background: var(--c); color: var(--night);
+  display: flex; justify-content: center;
+  box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.12), inset 2px 0 0 rgba(255, 255, 255, 0.18);
+}
+.pick-spine span { display: none; writing-mode: vertical-rl; font-family: var(--f-head); font-weight: 700; font-size: 1rem; letter-spacing: 0.12em; line-height: 1; }
+.pick h2 { font-family: var(--f-head); font-size: 1.3rem; line-height: 1.5; margin: 0; }
+.pick .by { font-size: 0.875rem; color: var(--paper-sub); margin: 0.15rem 0 0; }
+.pick .note { font-size: 0.875rem; color: var(--paper-sub); padding: 0.6rem 0.8rem; background: var(--card); border-radius: 4px; }
+.pick-more { margin: 0.9rem 0 0; }
+.pick .night { margin: 0.9rem 0 0.4rem; padding-left: 0.9rem; border-left: 3px solid var(--c); font-family: var(--f-head); font-size: 1.1rem; color: var(--paper); }
+.pick p { margin: 0.6rem 0; }
+
+.btn-amazon {
+  display: inline-block; margin-top: 0.6rem; padding: 0.6rem 1.2rem; border-radius: 999px;
+  background: var(--lamp); color: var(--night); font-weight: 700; font-size: 0.92rem; text-decoration: none;
+}
+.btn-amazon:hover { background: var(--paper); color: var(--night); }
+.btn-line {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px;
+  border: 1px solid var(--lamp); color: var(--lamp); font-size: 0.875rem; font-weight: 700; text-decoration: none;
+}
+.btn-line:hover { background: var(--lamp); color: var(--night); }
+
+.ku { margin: 2.5rem 0 1.5rem; padding: 1.5rem; border: 1px solid var(--lamp-deep); border-radius: 6px; }
+.ku h2 { font-family: var(--f-head); font-size: 1.15rem; margin: 0 0 0.5rem; }
+.ku p { margin: 0.4rem 0; font-size: 0.95rem; }
+.ku .btn-amazon { background: transparent; color: var(--text); border: 1px solid var(--lamp); }
+
+/* 作品ページの「ほかにも、似てる本」: トップの本の行と同じ形。色は各本の棚に関係なく読書灯の色 */
+.also { padding: 2rem 0 0.5rem; --c: var(--lamp); }
+.also h2 { font-family: var(--f-head); font-size: 1.15rem; margin: 0 0 0.25rem; }
+.also .book-list { grid-template-columns: 1fr; }
+.also .book-row h3 { font-size: 1.05rem; }
+.pick + .help-line { margin-top: 1.25rem; }
+.more { padding: 2rem 0 1rem; }
+.more h2 { font-family: var(--f-head); font-size: 1.15rem; margin: 0 0 0.75rem; }
+.more ul { margin: 0; padding-left: 1.2rem; }
+
+/* 作品ページ: 4冊の直後の「サンプルを読む」の案内(11/22) */
+.sample-line { margin: 2rem 0 0; padding: 0.9rem 1rem; border-left: 3px solid var(--lamp); background: var(--card); border-radius: 0 4px 4px 0; }
+
+/* トップのイラスト(MJ、11/22。元画像は素材/MJ/) */
+.hero-art { margin: 0; }
+.hero-art img { display: block; width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 47.99rem) { .hero-art img { max-height: 12rem; object-fit: cover; object-position: 60% 70%; } }
+
+/* トップ「好きな漫画から探す」(11/22〜の主な入口)と気分の棚の入口 */
+.works, .mood-entry { padding: 2rem 0 0.5rem; }
+.works h2, .mood-entry h2 { font-family: var(--f-head); font-size: 1.3rem; margin: 0 0 0.25rem; }
+.works-intro { margin: 0 0 1rem; color: var(--paper-sub); }
+.works-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: 0.6rem; }
+.works-list a { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.8rem 1rem; border: 1px solid rgba(241, 233, 216, 0.45); border-radius: 4px; background: var(--card); color: var(--text); text-decoration: none; }
+.works-list a:hover, .works-list a:focus-visible { border-color: var(--lamp); }
+.works-title { font-weight: 700; word-break: auto-phrase; overflow-wrap: anywhere; }
+.works-list a::after { content: "→" / ""; color: var(--lamp); align-self: flex-end; margin-top: auto; line-height: 1; }
+.works, .mood-entry, #mood-shelf { scroll-margin-top: 1rem; }
+.works-author { font-size: 0.875rem; color: var(--paper-sub); }
+.works-sub { font-size: 0.875rem; color: var(--lamp); word-break: auto-phrase; }
+.works-list a { height: 100%; }
+
+/* 文章ページ(プライバシーなど) */
+.doc h1 { font-family: var(--f-head); font-size: 1.7rem; margin: 2rem 0 1rem; }
+.doc h2 { font-family: var(--f-head); font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+
+/* フッター */
+.site-footer { margin-top: 3rem; padding: 2rem 0 5rem; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--paper-sub); line-height: 1.8; }
+.site-footer p { margin: 0.35rem 0; }
+.site-footer a { color: var(--paper-sub); display: inline-block; padding: 0.6rem 0; }
+
+.help-line { margin: 0 0 1rem; padding: 0.4rem 0.8rem; font-size: 0.875rem; color: var(--paper-sub); border-left: 2px solid var(--paper-sub); }
+
+@media (min-width: 48rem) {
+  .hero { padding-top: 4.5rem; grid-template-columns: 1fr 1fr; align-items: center; }
+  .mood-entry .shelf { max-width: 40rem; }
+  .works-list { grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); }
+  .book-list { grid-template-columns: 1fr 1fr; }
+  .pick { grid-template-columns: 3.4rem 1fr; gap: 1.75rem; }
+  .pick-spine { width: 3.4rem; height: auto; min-height: 11rem; padding: 0.9rem 0; border-radius: 3px; }
+  .pick-spine span { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spine { transition: none; }
+  .spine:hover, .spine:focus-visible { transform: none; }
+}
+.also .also-why { margin: 0.3rem 0 0; }
+
+/* ===== 12/30 デザイン改善で足した分(style.cssは判定待ちの3ページだけが使う前の見た目。build.pyのFROZEN) ===== */
+.crumbs { margin-top: 1rem; }
+.page-head { padding: 1rem 0 0.5rem; }
+.page-head h1 { margin-bottom: 0.6rem; }
+h2 { line-height: 1.5; }
+
+.chooser { margin: 1.25rem 0 2rem; }
+.chooser h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+.chooser li { position: relative; }
+.chooser a { color: var(--text); }
+.chooser ol a { display: flex; flex-wrap: wrap; padding: 0; border-left: 0; border: 1px solid var(--c); border-radius: 3px; overflow: hidden; }
+.nb { display: inline-block; }
+.ch-like { position: relative; flex: 1 1 7.7em; min-width: 0; display: flex; flex-wrap: wrap; align-content: center; letter-spacing: 0; padding: 0.6rem 0.4rem 0.6rem 0.75rem; background: var(--c); color: var(--night); font-weight: 700; line-height: 1.45; word-break: auto-phrase; box-shadow: inset -6px 0 0 rgba(0, 0, 0, 0.12), inset 2px 0 0 rgba(255, 255, 255, 0.18); }
+.ch-like::after { content: ""; position: absolute; left: 100%; top: 50%; margin-top: -0.5rem; border: 0.5rem solid transparent; border-left-color: var(--c); border-right: 0; }
+.ch-book { flex: 999 1 10em; min-width: 0; padding: 0.55rem 0.7rem 0.6rem 1.15rem; line-height: 1.5; }
+.ch-book b { display: block; font-family: var(--f-head); color: var(--paper); font-size: 1.05rem; word-break: auto-phrase; }
+.ch-book span { display: block; font-size: 0.9rem; word-break: auto-phrase; }
+.chooser ol a:hover b, .chooser ol a:focus-visible b { text-decoration: underline; }
+.chooser .ch-more { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0.4rem 0 0; }
+.chooser .ch-more a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--lamp); text-decoration: underline; }
+
+.scene { margin: 1rem 0; }
+.scene img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.scene figcaption { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.7; color: var(--paper-sub); }
+
+.hikaku { padding: 2rem 0 1.5rem; scroll-margin-top: 1rem; }
+.hikaku h2 { font-family: var(--f-head); font-size: 1.35rem; margin: 0 0 0.75rem; }
+.hikaku table { width: 100%; border-collapse: collapse; line-height: 1.55; font-size: 0.95rem; }
+.hikaku thead th { text-align: left; color: var(--paper-sub); padding: 0.4rem 0.6rem; font-size: 0.875rem; border-bottom: 1px solid var(--paper-sub); }
+.hikaku td, .hikaku tbody th { text-align: left; vertical-align: top; padding: 0.75rem 0.6rem; border-bottom: 1px solid var(--line); word-break: auto-phrase; overflow-wrap: anywhere; }
+.hikaku tbody th { width: 30%; border-left: 4px solid var(--c); font-family: var(--f-head); }
+.hikaku tbody th a { color: var(--paper); display: flex; align-items: center; min-height: 44px; }
+@media (min-width: 40.01rem) { .hikaku tbody th { padding-top: 0.2rem; } }
+.hikaku-note { font-size: 0.9rem; color: var(--paper-sub); margin: 0.6rem 0 0; }
+@media (max-width: 40rem) {
+  /* スマホは1冊1枚の札にして、横スクロールを出さない */
+  .hikaku table, .hikaku tbody, .hikaku tr, .hikaku td, .hikaku tbody th { display: block; width: auto; }
+  .hikaku thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hikaku tr { border-left: 4px solid var(--c); background: var(--card); border-radius: 0 6px 6px 0; padding: 0.6rem 0.8rem 0.7rem; margin-bottom: 0.6rem; }
+  .hikaku tbody th { border: 0; padding: 0 0 0.2rem; font-size: 1.05rem; }
+  .hikaku td { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); border: 0; padding: 0.15rem 0; }
+  .hikaku td::before { content: attr(data-l); content: attr(data-l) / ""; color: var(--paper-sub); font-size: 0.875rem; }
+}
+
+.pick { padding: 3rem 0 2rem; }
+.pick h2 { font-size: 1.5rem; }
+.pick .night { font-size: 1.05rem; }
+.pick h3 { margin: 1.4rem 0 0.2rem; font-family: var(--f-body); font-size: 1.05rem; color: var(--paper); color: color-mix(in srgb, var(--c) 60%, var(--paper)); letter-spacing: 0.04em; }
+.pick h3 + p { margin-top: 0; }
+.pick .note, .row-note { font-size: 1rem; color: var(--text); }
+.pick .note { margin-top: 1rem; border-left: 3px solid var(--paper-sub); }
+.ku p { font-size: 1rem; }
+.btn-amazon, .btn-line { min-height: 44px; font-size: 1rem; }
+.more li { margin-bottom: 0.4rem; }
+.more .more-books ul { margin-top: 0.75rem; }
+.common { margin: 0 0 0.5rem; }
+.also + .anchor { margin-top: 2.5rem; }
+/* 文字を200%にしてもヘッダーがはみ出さないよう折り返す */
+.site-header .wrap, .site-header nav { flex-wrap: wrap; }
+.site-header nav { white-space: normal; }
+.site-header nav a { white-space: nowrap; }
+.toc ol, .works-list { min-width: 0; }
+.toc ol { grid-template-columns: minmax(0, 1fr); }
+.toc a { overflow-wrap: anywhere; }
+.shelf-row li { min-width: 0; }
+.spine { max-width: 100%; }
+.doc, .works-intro, .hero, .book-row { overflow-wrap: anywhere; }
+.to-anchor { margin: -1rem 0 1rem; }
+.chooser + .to-anchor { margin-top: -2rem; }
+.to-anchor a { display: inline-flex; align-items: center; min-height: 44px; }
+#also-h, #anchor-h { scroll-margin-top: 1rem; }
+@media (forced-colors: active) { .ch-like::after { display: none; } }
