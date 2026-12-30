@@ -13,6 +13,14 @@
   window.gtag('js', new Date());
   window.gtag('config', GA_MEASUREMENT_ID, { page_location: location.href });
 
+  // ページのどこのAmazonリンクか(top=冒頭の一覧、pick=紹介のボタン、more=ほかにも、ku=Kindle+、other=元の作品など)
+  function placementOf(a) {
+    if (a.dataset.kind === 'ku') return 'ku';
+    if (a.closest('.toc, .erabi')) return 'top';
+    if (a.closest('.pick')) return 'pick';
+    return a.closest('.also, .more, [aria-labelledby="also-h"]') ? 'more' : 'other';
+  }
+
   // 外部リンクのクリックを計測。Amazonはamazon_click(どの本・どのページから・KU案内か)で分けて数える。
   // 全リンクのtagがtinywonders-22で共通のため、Amazon側のレポートだけではページ単位の効果が分からない。
   // 中ボタンで新しいタブに開いた分も数えるため、auxclickも同じ処理で拾う
@@ -29,7 +37,8 @@
         link_text: linkText,
         page_path: location.pathname,
         book_id: a.dataset.book || '',
-        link_kind: a.dataset.kind || 'book'
+        link_kind: a.dataset.kind || 'book',
+        placement: placementOf(a)
       });
     } else {
       window.gtag('event', 'outbound_click', {
@@ -38,6 +47,23 @@
         link_text: linkText
       });
     }
+  }
+  // Amazonのボタンが半分以上、1秒見えたら1回だけ送る(位置ごとに1ページ1回)
+  if ('IntersectionObserver' in window) {
+    const sent = {}, timers = new Map();
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        const a = en.target, place = placementOf(a);
+        clearTimeout(timers.get(a));
+        if (!en.isIntersecting || sent[place]) return;
+        timers.set(a, setTimeout(function () {
+          if (sent[place] || document.visibilityState !== 'visible') return;
+          sent[place] = true;
+          window.gtag('event', 'amazon_view', { placement: place, page_path: location.pathname });
+        }, 1000));
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('a[href*="//www.amazon.co.jp/"]').forEach(function (a) { io.observe(a); });
   }
   document.addEventListener('click', onLinkClick, true);
   document.addEventListener('auxclick', function (e) { if (e.button === 1) onLinkClick(e); }, true);
