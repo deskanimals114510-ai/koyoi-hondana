@@ -55,7 +55,7 @@
       entries.forEach(function (en) {
         const a = en.target, place = placementOf(a);
         clearTimeout(timers.get(a));
-        if (!en.isIntersecting || sent[place]) return;
+        if (en.intersectionRatio < 0.5 || sent[place]) return;  // isIntersectingは少し見えただけで真になるブラウザがあり得る
         timers.set(a, setTimeout(function () {
           if (sent[place] || document.visibilityState !== 'visible') return;
           sent[place] = true;
